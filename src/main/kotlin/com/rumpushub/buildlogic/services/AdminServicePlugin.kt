@@ -54,63 +54,63 @@ class AdminServicePlugin : Plugin<Project> {
         // ---------------------------------------------------------------------
         // Feature plugins
         // ---------------------------------------------------------------------
-        project.pluginManager.apply(AwsDependenciesPlugin::class.java)
-        project.pluginManager.apply(CommonDBDependenciesPlugin::class.java)
-        project.pluginManager.apply(CommonSessionDependencies::class.java)
-        project.pluginManager.apply(RumpusTest::class.java)
-        project.pluginManager.apply(RumpusTestConventions::class.java)
+        // project.pluginManager.apply(AwsDependenciesPlugin::class.java)
+        // project.pluginManager.apply(CommonDBDependenciesPlugin::class.java)
+        // project.pluginManager.apply(CommonSessionDependencies::class.java)
+        // project.pluginManager.apply(RumpusTest::class.java)
+        // project.pluginManager.apply(RumpusTestConventions::class.java)
         project.pluginManager.apply(RumpusDependenciesPlugin::class.java)
 
         // ---------------------------------------------------------------------
         // AWS
         // ---------------------------------------------------------------------
-        project.extensions.configure(AwsDependenciesPlugin.AwsExtension::class.java) {
-            awsCoreDependency = libs.lib("springCloudAws").get()
-            awsS3Dependency = libs.lib("springCloudAwsS3").get()
-        }
+        // project.extensions.configure(AwsDependenciesPlugin.AwsExtension::class.java) {
+        //     awsCoreDependency = libs.lib("springCloudAws").get()
+        //     awsS3Dependency = libs.lib("springCloudAwsS3").get()
+        // }
 
         // ---------------------------------------------------------------------
         // DB
         // ---------------------------------------------------------------------
-        project.extensions.configure(CommonDBDependenciesPlugin.DbExtension::class.java) {
-            springJdbc = libs.lib("springJdbc").get()
-            springDataJpa = libs.lib("springDataJpa").get()
-            mysqlConnector = libs.lib("mysql").get()
-            redis = libs.lib("springDataRedis").get()
-            jedis = libs.lib("jedis").get()
-            jooq = libs.lib("jooq").get()
-        }
+        // project.extensions.configure(CommonDBDependenciesPlugin.DbExtension::class.java) {
+        //     springJdbc = libs.lib("springJdbc").get()
+        //     springDataJpa = libs.lib("springDataJpa").get()
+        //     mysqlConnector = libs.lib("mysql").get()
+        //     redis = libs.lib("springDataRedis").get()
+        //     jedis = libs.lib("jedis").get()
+        //     jooq = libs.lib("jooq").get()
+        // }
 
         // ---------------------------------------------------------------------
         // Session
         // ---------------------------------------------------------------------
-        project.extensions.configure(CommonSessionDependencies.SessionExtension::class.java) {
-            core.set(
-                libs.findLibrary("springSessionCore")
-                    .orElseThrow { IllegalArgumentException("Missing springSessionCore") }
-            )
+        // project.extensions.configure(CommonSessionDependencies.SessionExtension::class.java) {
+        //     core.set(
+        //         libs.findLibrary("springSessionCore")
+        //             .orElseThrow { IllegalArgumentException("Missing springSessionCore") }
+        //     )
 
-            jdbc.set(
-                libs.findLibrary("springSessionJdbc")
-                    .orElseThrow { IllegalArgumentException("Missing springSessionJdbc") }
-            )
-        }
+        //     jdbc.set(
+        //         libs.findLibrary("springSessionJdbc")
+        //             .orElseThrow { IllegalArgumentException("Missing springSessionJdbc") }
+        //     )
+        // }
 
         // ---------------------------------------------------------------------
         // Testing
         // ---------------------------------------------------------------------
-        project.extensions.configure(RumpusTest.TestExtension::class.java) {
-            springBoot = libs.lib("springBootStarterTest").get()
-            mockito = libs.lib("mockito").get()
-            junitApi = libs.lib("junit").get()
-            junitEngine = libs.lib("junitEngine").get()
-            springSecurityTest = libs.lib("springSecurityTest").get()
-        }
+        // project.extensions.configure(RumpusTest.TestExtension::class.java) {
+        //     springBoot = libs.lib("springBootStarterTest").get()
+        //     mockito = libs.lib("mockito").get()
+        //     junitApi = libs.lib("junit").get()
+        //     junitEngine = libs.lib("junitEngine").get()
+        //     springSecurityTest = libs.lib("springSecurityTest").get()
+        // }
 
-        project.extensions.configure(RumpusTestConventions.TestConventionsExtension::class.java) {
-            junitVersion = libs.lib("junit4").get()
-            showStandardStreams = true
-        }
+        // project.extensions.configure(RumpusTestConventions.TestConventionsExtension::class.java) {
+        //     junitVersion = libs.lib("junit4").get()
+        //     showStandardStreams = true
+        // }
 
         // ---------------------------------------------------------------------
         // Aggregated dependency buckets
@@ -124,50 +124,50 @@ class AdminServicePlugin : Plugin<Project> {
                 )
             )
 
-            web.addAll(
-                listOf(
-                    libs.lib("webFlux").get(),
-                    libs.lib("webSocket").get()
-                )
-            )
+            // web.addAll(
+            //     listOf(
+            //         libs.lib("webFlux").get(),
+            //         libs.lib("webSocket").get()
+            //     )
+            // )
 
-            db.addAll(
-                listOf(
-                    libs.lib("jpa").get(),
-                    libs.lib("jdbc").get(),
-                    libs.lib("mysql").get()
-                )
-            )
+            // db.addAll(
+            //     listOf(
+            //         libs.lib("jpa").get(),
+            //         libs.lib("jdbc").get(),
+            //         libs.lib("mysql").get()
+            //     )
+            // )
 
-            security.addAll(
-                listOf(
-                    libs.lib("springSecurity").get(),
-                    libs.lib("oauth2Client").get(),
-                    libs.lib("jjwtApi").get(),
-                    libs.lib("jjwtImpl").get(),
-                    libs.lib("jjwtJackson").get()
-                )
-            )
+            // security.addAll(
+            //     listOf(
+            //         libs.lib("springSecurity").get(),
+            //         libs.lib("oauth2Client").get(),
+            //         libs.lib("jjwtApi").get(),
+            //         libs.lib("jjwtImpl").get(),
+            //         libs.lib("jjwtJackson").get()
+            //     )
+            // )
 
-            cloud.addAll(
-                listOf(
-                    libs.lib("springCloudAws").get(),
-                    libs.lib("springCloudAwsS3").get()
-                )
-            )
+            // cloud.addAll(
+            //     listOf(
+            //         libs.lib("springCloudAws").get(),
+            //         libs.lib("springCloudAwsS3").get()
+            //     )
+            // )
 
-            devTools.addAll(
-                listOf(
-                    libs.lib("devTools").get()
-                )
-            )
+            // devTools.addAll(
+            //     listOf(
+            //         libs.lib("devTools").get()
+            //     )
+            // )
 
-            testing.addAll(
-                listOf(
-                    libs.lib("junit").get(),
-                    libs.lib("mockito").get()
-                )
-            )
+            // testing.addAll(
+            //     listOf(
+            //         libs.lib("junit").get(),
+            //         libs.lib("mockito").get()
+            //     )
+            // )
 
             additionalDeps.addAll(
                 listOf(
@@ -176,13 +176,13 @@ class AdminServicePlugin : Plugin<Project> {
                     libs.lib("springBootAdminServer").get(),
                     libs.lib("commonsValidator").get(),
                     libs.lib("bootstrap").get(),
-                    libs.lib("htmlunit").get(),
-                    libs.lib("unirest").get(),
-                    libs.lib("jsr305").get(),
-                    libs.lib("j2html").get(),
-                    libs.lib("jython").get(),
-                    libs.lib("tess4j").get(),
-                    libs.lib("oauth2ResourceServer").get()
+                    // libs.lib("htmlunit").get(),
+                    // libs.lib("unirest").get(),
+                    // libs.lib("jsr305").get(),
+                    // libs.lib("j2html").get(),
+                    // libs.lib("jython").get(),
+                    // libs.lib("tess4j").get(),
+                    // libs.lib("oauth2ResourceServer").get()
                 )
             )
         }
@@ -198,12 +198,21 @@ class AdminServicePlugin : Plugin<Project> {
         // ---------------------------------------------------------------------
         // Core dependency (DEV uses project, others use artifact)
         // ---------------------------------------------------------------------
+        // project.dependencies.add(
+        //     "implementation",
+        //     if (env == "DEV") {
+        //         project.project(":common")
+        //     } else {
+        //         "com.rumpushub.common:common:0.1.3" // TODO: remove hardcoded version!!!
+        //     }
+        // )
         project.dependencies.add(
             "implementation",
             if (env == "DEV") {
                 project.project(":common")
+
             } else {
-                "com.rumpushub.common:common:0.1.3" // TODO: remove hardcoded version!!!
+                libs.lib("common").get()
             }
         )
     }

@@ -168,7 +168,9 @@ class RumpusApplicationPlugin : Plugin<Project> {
                 listOf(
                     libs.lib("jpa").get(),
                     libs.lib("jdbc").get(),
-                    libs.lib("mysql").get()
+                    libs.lib("mysql").get(),
+                    libs.lib("springBootValidation").get(),
+                    libs.lib("jooq").get()
                 )
             )
 

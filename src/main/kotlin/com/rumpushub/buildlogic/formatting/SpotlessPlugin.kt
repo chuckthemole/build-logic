@@ -73,7 +73,7 @@ class SpotlessPlugin : Plugin<Project> {
                 target(ext.javaTarget)
 
                 eclipse().configFile(
-                    project.rootProject.file(".vscode/java-formatter.xml")
+                    project.rootProject.file("config/formatting/java-formatter.xml")
                 )
 
                 removeUnusedImports()
